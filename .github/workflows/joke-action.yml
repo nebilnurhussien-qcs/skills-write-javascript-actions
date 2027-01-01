@@ -6,7 +6,7 @@ on:
     types: [created]
 
 permissions:
-  issue: write
+  issues: write
   contents: read
 
 jobs:
