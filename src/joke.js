@@ -1,18 +1,21 @@
-import request from "request-promise";
+const url = "https://icanhazdadjoke.com/";
 
 const options = {
-  method: "GET",
-  uri: "https://icanhazdadjoke.com/",
   headers: {
     Accept: "application/json",
     "User-Agent": "Writing JavaScript action GitHub Skills exercise.",
   },
-  json: true,
 };
 
 async function getJoke() {
-  const res = await request(options);
-  return res.joke;
+  const res = await fetch(url, options);
+
+  if (!res.ok) {
+    throw new Error(`Joke API returned ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data.joke;
 }
 
 export default getJoke;
